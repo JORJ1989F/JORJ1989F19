@@ -6,10 +6,10 @@
 (function(){var ok=false;try{ok=!!document.createElement('canvas').getContext('webgl2')}catch(e){}
 var L=['hop','invade','blocks','chomp','pong','capsule','hopper','hopper2','hopper3','brick','rocks','snake','guard','bubble','duck'];
 function get(){try{return localStorage.getItem('playbeta.gfx')}catch(e){return null}}
-window.PSB={has3d:function(k){return ok&&L.indexOf(k)>=0&&get()!=='classic'},level:function(){var v=get();return /^(quick|medium|high|ultra)$/.test(v)?v:(matchMedia('(pointer:coarse)').matches?'quick':'medium')},
+window.PSB={has3d:function(k){return ok&&L.indexOf(k)>=0&&!!get()&&get()!=='classic'},level:function(){var v=get();return /^(quick|medium|high|ultra)$/.test(v)?v:(matchMedia('(pointer:coarse)').matches?'quick':'medium')},
 set:function(v){try{localStorage.setItem('playbeta.gfx',v)}catch(e){}}};
-addEventListener('DOMContentLoaded',function(){var C=[['quick','Quick','Fastest. Phones and old laptops'],['medium','Medium','Most laptops'],['high','High','Good graphics card'],['ultra','4K Ultra','Strong computer, 4K screen'],['classic','Classic','Original flat arcade art']];
-var cur=get()||window.PSB.level(),d=document.createElement('div');d.id='psbc';d.setAttribute('data-pc','');
+addEventListener('DOMContentLoaded',function(){var C=[['quick','Quick','3D test. Fastest'],['medium','Medium','Most laptops'],['high','High','Good graphics card'],['ultra','4K Ultra','Strong computer, 4K screen'],['classic','Classic','Original art. Recommended for now']];
+var cur=get()||'classic',d=document.createElement('div');d.id='psbc';d.setAttribute('data-pc','');
 d.style.cssText='position:fixed;inset:0;z-index:2147483646;background:#1a110c;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:8px;padding:16px;overflow:auto;font-family:Georgia,serif;color:#fff3da;text-align:center';
 d.innerHTML='<div style="font-size:30px;font-weight:700">PlaySomething! <span style="color:#ffc83a">BETA</span></div><div style="font-size:14px;margin-bottom:6px">Choose the graphics for the 3D arcade games</div>';
 C.forEach(function(c){var b=document.createElement('button');b.style.cssText='width:min(340px,100%);min-height:52px;border:2px solid #c8943a;border-radius:0;background:'+(c[0]===cur?'#c8943a':'#2c1d12')+';color:'+(c[0]===cur?'#1a110c':'#fff3da')+';font:700 17px Georgia,serif;cursor:pointer;padding:6px';b.innerHTML=c[1]+'<br><span style="font:400 12px Georgia,serif">'+c[2]+'</span>';b.onclick=function(){window.PSB.set(c[0]);d.remove()};d.appendChild(b);if(c[0]===cur)setTimeout(function(){b.focus()},60)});
