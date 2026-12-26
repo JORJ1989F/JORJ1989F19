@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Plush Voltage Remastered</title><link rel="icon" href="art/icon.png"><script src="../shared/needs3d.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+<!-- speed -->
+<link rel="modulepreload" href="./kit/app.js">
+<link rel="modulepreload" href="./kit/gfx.js">
+<link rel="modulepreload" href="./kit/mean.js">
+<link rel="modulepreload" href="./kit/nature.js">
+<link rel="modulepreload" href="./kit/plush.js">
+<link rel="modulepreload" href="./kit/puff.js">
+<link rel="modulepreload" href="./kit/top.js">
+<link rel="modulepreload" href="./kit/toy.js">
+<link rel="modulepreload" href="./vendor/addons/libs/meshopt_decoder.module.js">
+<link rel="modulepreload" href="./vendor/addons/loaders/GLTFLoader.js">
+<link rel="modulepreload" href="./vendor/addons/utils/BufferGeometryUtils.js">
+<link rel="modulepreload" href="./vendor/three.module.min.js">
+<link rel="modulepreload" href="./view.js">
+<link rel="prefetch" href="./tex/noise.png">
+<!-- /speed -->
+<meta name="author" content="Jack Orville Rose Jr"><!-- Produced by Jack Orville Rose Jr -->
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0 !important; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #05040a; color: #fff6e6; font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; user-select: none; -webkit-user-select: none; }
+  #stage { position: absolute; left: 0; top: 0; width: 3840px; height: 2160px; transform-origin: 0 0; }
+  #c { display: block; width: 3840px; height: 2160px; }
+  body.playing { cursor: none; }
+  .screen { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .screen.on { display: flex; }
+  h1 { font-family: "Arial Black", "Segoe UI Black", Impact, sans-serif; font-size: 290px; line-height: .92; letter-spacing: 2px; color: #ffd36b; text-shadow: 0 8px 0 #b4531f, 0 18px 0 #5a1f3c, 0 30px 70px rgba(0,0,0,.75); }
+  h1 em { display: block; font-style: normal; color: #9fe6ff; text-shadow: 0 8px 0 #2f6fc4, 0 18px 0 #1c2766, 0 0 90px rgba(80,180,255,.8); }
+  #s-title h1 { animation: surge 3.2s steps(1) infinite; }
+  @keyframes surge { 0%, 100% { filter: none; } 62% { filter: brightness(1.35) drop-shadow(0 0 36px rgba(120,210,255,.9)); } 64% { filter: none; } 67% { filter: brightness(1.55) drop-shadow(0 0 60px rgba(170,120,255,.95)); } 71% { filter: none; } }
+  .btn:hover, .btn:focus-visible { box-shadow: 0 0 70px rgba(120,210,255,.75), 14px 14px 0 rgba(0,0,0,.45); }
+  h2 { font-family: "Arial Black", "Segoe UI Black", Impact, sans-serif; font-size: 120px; color: #ffd36b; text-shadow: 0 8px 0 #5a1f3c; margin-bottom: 40px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .btn { width: 900px; padding: 34px 0; margin: 16px; font-family: "Arial Black", "Segoe UI Black", Impact, sans-serif; font-size: 72px; background: rgba(32,20,56,.92); border: 8px solid #7b6ad6; box-shadow: 14px 14px 0 rgba(0,0,0,.45); }
+  .btn:hover, .btn:focus-visible, .btn:focus { background: #ffd36b; color: #2a1233; border-color: #fff1c2; outline: none; }
+  .row { display: flex; gap: 36px; justify-content: center; }
+  .row .btn { width: 620px; margin: 30px 0 0; }
+  #s-title { align-items: flex-start; padding-left: 1500px; padding-right: 300px; justify-content: flex-start; padding-top: 120px; }
+  #s-title .col { width: 1300px; display: flex; flex-direction: column; align-items: center; }
+  #s-title p { font-size: 50px; margin: 46px 0 26px; max-width: 1150px; line-height: 1.35; text-shadow: 0 4px 12px #000; }
+  #best { font-size: 48px; color: #ffd36b; margin-top: 18px; text-shadow: 0 4px 12px #000; }
+  .grid { display: grid; grid-template-columns: repeat(4, 860px); gap: 34px; }
+  .card { background: rgba(32,20,56,.94); border: 8px solid #554a96; padding: 18px 20px 22px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .card canvas { width: 760px; height: 250px; }
+  .card b { display: block; font-family: "Arial Black", "Segoe UI Black", Impact, sans-serif; font-size: 48px; color: #ffd36b; }
+  .card span { display: block; font-size: 29px; opacity: .92; }
+  .card.sel { border-color: #8dffb0; }
+  .card:hover, .card:focus { border-color: #ffd36b; background: #3f2a70; outline: none; box-shadow: 0 0 0 8px #fff1c2; }
+  .card.small { width: 560px; }
+  .card.small canvas { width: 440px; height: 260px; }
+  .toggle { flex-direction: row; justify-content: center; gap: 34px; padding: 30px; }
+  .toggle i { font-style: normal; font-size: 110px; }
+  .toggle b { font-size: 42px; white-space: nowrap; }
+  .how { display: grid; grid-template-columns: repeat(3, 1150px); gap: 30px; }
+  .how div { background: rgba(32,20,56,.94); border: 6px solid #554a96; display: flex; align-items: center; gap: 24px; padding: 14px 26px; text-align: left; }
+  .how canvas { width: 300px; height: 260px; flex: none; }
+  .how p { font-size: 40px; line-height: 1.3; }
+  .how p b { display: block; color: #ffd36b; font-size: 48px; margin-bottom: 8px; }
+  .keys { font-size: 44px; margin: 30px 0 4px; line-height: 1.5; }
+  .keys b { color: #9fe6ff; }
+  #cast { display: flex; gap: 26px; margin-top: 16px; }
+  figure canvas { width: 230px; height: 230px; }
+  figcaption { font-size: 38px; font-weight: bold; }
+  #s-paused, #s-over { background: rgba(8,5,18,.62); }
+  #o-score { font-family: "Arial Black", "Segoe UI Black", Impact, sans-serif; font-size: 300px; line-height: 1.1; color: #fff; text-shadow: 0 16px 0 #5a1f3c; }
+  #o-best { font-size: 66px; color: #8dffb0; margin-bottom: 60px; }
+  #s-load { font-size: 90px; gap: 60px; }
+  #bar { width: 1600px; height: 60px; border: 8px solid #7b6ad6; }
+  #bar i { display: block; height: 100%; width: 0; background: #ffd36b; }
+  #touch { display: none; }
+  body.touch.playing #touch { display: block; }
+  #stick { position: fixed; left: 8px; bottom: 8px; width: min(150px, 29vmin); height: min(150px, 29vmin); border: 3px solid rgba(255,255,255,.45); background: rgba(20,14,40,.35); touch-action: none; }
+  #stick::after { content: "✥"; position: absolute; inset: 0; display: grid; place-items: center; font-size: min(76px, 15vmin); color: rgba(255,255,255,.5); }
+  #tfire { position: fixed; right: 8px; bottom: 30px; width: min(110px, 23vmin); height: min(110px, 23vmin); border: 3px solid rgba(255,190,80,.8); background: rgba(150,60,20,.45); font: bold 20px sans-serif; touch-action: none; }
+  #rotate { display: none; position: fixed; left: 0; right: 0; top: 18vh; text-align: center; color: #ffd36b; font: bold 18px sans-serif; padding: 0 20px; }
+  @media (orientation: portrait) and (pointer: coarse) { #rotate { display: block; } }
+  #tpause { position: fixed; right: 12px; top: 12px; width: 52px; height: 52px; border: 2px solid rgba(255,255,255,.5); background: rgba(20,14,40,.5); font-size: 20px; }
+  #view { position: fixed; display: block; }
+</style>
+</head>
+<body>
+<div id="rotate">Turn your phone sideways for a bigger view</div>
+<canvas id="view" aria-hidden="true"></canvas>
+<div id="stage">
+  <canvas id="c" width="3840" height="2160" aria-label="Plush Voltage game screen"></canvas>
+  <div id="ui">
+    <section class="screen on" id="s-load"><div>Stuffing the toys…</div><div id="bar"><i></i></div></section>
+    <section class="screen" id="s-title">
+      <div class="col">
+        <h1>PLUSH<em>VOLTAGE</em></h1>
+        <p>A power surge has sent the toy workshop's stuffed animals haywire. Get Biscuit the bear through the electric maze.</p>
+        <button class="btn" data-go="play" data-first>PLAY</button>
+        <button class="btn" data-go="select">CHOOSE GAME</button>
+        <button class="btn" data-go="howto">HOW TO PLAY</button>
+        <button class="btn" data-go="settings">SETTINGS</button>
+        <div id="best"></div>
+      </div>
+    </section>
+    <section class="screen" id="s-select">
+      <h2>CHOOSE A GAME</h2>
+      <div class="grid" id="games"></div>
+      <div class="row"><button class="btn" data-go="title">BACK</button></div>
+    </section>
+    <section class="screen" id="s-howto">
+      <h2>HOW TO PLAY</h2>
+      <div class="how">
+        <div><canvas data-pic="move" width="360" height="310"></canvas><p><b>Walk</b>Eight directions. Leave through any open side to reach the next maze. The door behind you is shut.</p></div>
+        <div><canvas data-pic="fire" width="360" height="310"></canvas><p><b>Fire</b>Hold fire to stand still and aim. One shot at a time. With both side doors open, a shot wraps round.</p></div>
+        <div><canvas data-pic="wall" width="360" height="310"></canvas><p><b>Live wires</b>Every wall is electric. Touching one, a plushie or a shot costs a teddy. Lure plushies into walls.</p></div>
+        <div><canvas data-pic="poof" width="360" height="310"></canvas><p><b>Score</b>50 for every plushie that pops, however it happens. Clear the maze for 10 more per plushie.</p></div>
+        <div><canvas data-pic="sturdy" width="360" height="310"></canvas><p><b>Extra stuffed</b>A golden ring means two hits. The first one only makes it dizzy.</p></div>
+        <div><canvas data-pic="vac" width="360" height="310"></canvas><p><b>The Gobbler</b>Linger and a runaway vacuum comes in where you did. It floats over walls and speeds up once the room is clear.</p></div>
+      </div>
+      <div class="keys"><b>Move</b> arrows or WASD &nbsp; <b>Fire</b> Space, J or Z &nbsp; <b>Pause</b> P or Esc &nbsp; <b>Full screen</b> F<br><b>Gamepad</b> left stick to move, A to fire, right stick to aim and fire</div>
+      <div id="cast"></div>
+      <div class="keys">Produced by Jack Orville Rose Jr</div>
+      <div class="row"><button class="btn" data-go="title" data-first>BACK</button></div>
+    </section>
+    <section class="screen" id="s-settings">
+      <h2>SETTINGS</h2>
+      <div class="row" id="res"></div>
+      <div class="row" id="toggles" style="margin-top:50px"></div>
+      <div class="row"><button class="btn" data-go="full">FULL SCREEN</button><button class="btn" data-go="title" data-first>BACK</button></div>
+    </section>
+    <section class="screen" id="s-paused">
+      <h2>PAUSED</h2>
+      <button class="btn" data-go="resume" data-first>RESUME</button>
+      <button class="btn" data-go="play">RESTART</button>
+      <button class="btn" data-go="full">FULL SCREEN</button>
+      <button class="btn" data-go="quit">MAIN MENU</button>
+    </section>
+    <section class="screen" id="s-over">
+      <h2>GAME OVER</h2>
+      <div id="o-score">0</div>
+      <div id="o-best"></div>
+      <button class="btn" data-go="play" data-first>PLAY AGAIN</button>
+      <button class="btn" data-go="select">CHOOSE GAME</button>
+      <button class="btn" data-go="title">MAIN MENU</button>
+    </section>
+  </div>
+</div>
+<div id="touch"><div id="stick"></div><button id="tfire">FIRE</button><button id="tpause">❚❚</button></div>
+
+<script>window.K3wait=1</script><script src="game.js"></script>
+
+<script src="../shared/stamp.js" data-updated="2026-12-26 14:46 ET"></script>
+<script type="module" src="view.js"></script>
+</body></html>
