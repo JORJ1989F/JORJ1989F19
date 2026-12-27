@@ -519,7 +519,7 @@ function paintRoom(maze, tint, salt) {
 }
 
 // ------------------------------------------------------------------ audio
-const Sound = {
+const Sound = (o=>window.Rumble?Rumble.wrap(o):o)({
   ac: null, master: null, sfx: null, mus: null, noise: null, hum: null, vac: null, nextNote: 0, step: 0,
   unlock() {
     if (this.ac) { if (this.ac.state === 'suspended') this.ac.resume(); return; }
@@ -592,7 +592,7 @@ const Sound = {
       this.step++; this.nextNote += beat * .75;
     }
   },
-};
+});
 
 // ------------------------------------------------------------------ input
 const keys = new Set();

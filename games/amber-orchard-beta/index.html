@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!-- Amber Orchard Beta. Produced by Jack Orville Rose Jr -->
-<html lang="en"><head><meta charset="utf-8"><script src="../shared/pop.js" data-pop='{"plate":1,"calm":0.35}'></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<html lang="en"><head><meta charset="utf-8"><script src="../shared/rumble.js"></script>
+<script src="../shared/pop.js" data-pop='{"plate":1,"calm":0.35}'></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <!-- speed: fonts early, downloads kept for the next visit; the big pictures wait for the graphics choice -->
 <script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
 <!-- /speed -->
@@ -20,7 +21,7 @@
   var gl, ok2 = true, max = 4096, gpu = '', touch = matchMedia('(pointer:coarse)').matches;
   try { var c = document.createElement('canvas'); gl = c.getContext('webgl2'); if (!gl) ok2 = false; else { max = gl.getParameter(gl.MAX_TEXTURE_SIZE); var e = gl.getExtension('WEBGL_debug_renderer_info'); gpu = e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; var l = gl.getExtension('WEBGL_lose_context'); l && l.loseContext(); } } catch (e) { ok2 = false; }
   var rec = /swiftshader|llvmpipe|basic render/i.test(gpu) ? 'low' : touch ? (Math.min(screen.width, screen.height) * devicePixelRatio > 1300 ? 'medium' : 'low') : /rtx|rx [6-9]\d{3}|radeon pro|apple m[1-9] (max|ultra|pro)/i.test(gpu) ? 'high' : /intel|uhd|iris|vega|mali|adreno/i.test(gpu) ? 'medium' : 'high';
-  if (S.crashed) rec = 'low';
+  rec = 'low'; // the light level is picked out for everybody
   var L = [
     ['low', 'Quick', 'Opens fastest. Smaller picture, no sun shadows, thin grass. Phones and older laptops.', 'About 6 MB to start, music after'],
     ['medium', 'Medium', 'Full places, soft shadows, fur and grass. Most laptops.', 'About 6 MB to start, music after'],
