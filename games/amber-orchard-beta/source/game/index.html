@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- Amber Orchard Beta. Produced by Jack Orville Rose Jr -->
+<html lang="en"><head><meta charset="utf-8"><script src="../shared/pop.js" data-pop='{"plate":1,"calm":0.35}'></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<!-- speed: fonts early, downloads kept for the next visit; the big pictures wait for the graphics choice -->
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
+<title>Amber Orchard Beta</title>
+<meta name="claude:search" content="Amber Orchard Beta is the 3D remaster of Amber Orchard. A plush hawk moth chews tunnels through living amber, charges a glowing seed and lines it up with the machine heart inside. Five places rebuilt in real 3D, a new soundtrack with the classic one kept, bosses, endless mode, boss rush, score attack and two players on one screen. Works with keys, mouse, controller or touch.">
+<meta name="author" content="Produced by Jack Orville Rose Jr"><meta name="description" content="Five places rebuilt in 3D, forty walls of living amber, ten great machines and one very hungry plush moth.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#1A1512"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Amber Orchard"><link rel="icon" href="./ui/icon.png"><link rel="apple-touch-icon" href="./ui/icon.png">
+<style>
+#pick{position:fixed;inset:0;z-index:50;background:#1A1512 radial-gradient(ellipse at 50% 30%,#4a2a0c 0,#1A1512 70%);color:#FFF4DC;font:400 clamp(15px,1.7vmin,30px)/1.3 Georgia,"Times New Roman",serif;display:flex;flex-direction:column;justify-content:center;padding:4vmin calc(4vmin + env(safe-area-inset-right,0px)) calc(4vmin + env(safe-area-inset-bottom,0px)) calc(4vmin + env(safe-area-inset-left,0px));user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#pick:empty{display:none}#pick *{box-sizing:border-box;border-radius:0!important;margin:0}
+#pick h1{font:700 clamp(28px,5vmin,90px)/1 Georgia,serif;color:#E5AC3F;letter-spacing:.04em;text-shadow:0 .08em 0 #7a4a12}#pick h1 span{display:block;font-size:.38em;letter-spacing:.3em;color:#cdb890;margin-top:.3em}
+#pick p.q{margin:1.1em 0 .9em;color:#cdb890;max-width:46em}
+#pick .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.4vmin}
+#pick button{all:unset;cursor:pointer;display:flex;flex-direction:column;background:rgba(26,21,18,.85);border:3px solid #7a4a12;min-height:44px;position:relative}
+#pick button img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#2a1c10}
+#pick button b{display:block;padding:.5em .6em .1em;font:700 1.15em Georgia,serif;color:#FFF4DC}
+#pick button small{display:block;padding:0 .7em .7em;color:#cdb890;font-size:.82em}
+#pick button em{position:absolute;top:.4em;left:.4em;font-style:normal;font-size:.75em;background:#E5AC3F;color:#1A1512;padding:.1em .5em;font-weight:700}
+#pick button.on{border-color:#FFF4DC;background:#3a2410;outline:3px solid #E5AC3F;outline-offset:2px}
+#pick button.no{opacity:.45}
+#pick .foot{display:flex;gap:2em;align-items:center;margin-top:1.2em;color:#cdb890;flex-wrap:wrap}#pick label{display:flex;gap:.5em;align-items:center;cursor:pointer;min-height:44px}#pick label i{display:inline-block;width:1.1em;height:1.1em;border:2px solid #E5AC3F}#pick label.y i{background:#E5AC3F}
+#pick kbd{font:700 .8em sans-serif;border:2px solid #cdb890;padding:.05em .4em;margin-right:.3em;color:#FFF4DC}
+@media (max-aspect-ratio:1/1){#pick .row{grid-template-columns:repeat(2,minmax(0,1fr))}#pick button:last-child{grid-column:span 2}}
+</style>
+<script>
+/* Amber Orchard Beta asks which graphics level to use before anything large downloads. Produced by Jack Orville Rose Jr */
+(function () {
+  var Q = new URLSearchParams(location.search), K = 'amberorchardbeta.gfx', S = {}; try { S = JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch (e) {}
+  var done; globalThis.__aoPick = new Promise(function (r) { done = r; });
+  if (Q.has('test')) { done({ q: Q.get('q') || 'low' }); return; }
+  if (S.skip && S.q && !S.crashed) { done({ q: S.q }); return; }
+  // a quick look at the device: which level it should manage, and which it cannot run at all
+  var gl, ok2 = true, max = 4096, gpu = '', touch = matchMedia('(pointer:coarse)').matches;
+  try { var c = document.createElement('canvas'); gl = c.getContext('webgl2'); if (!gl) ok2 = false; else { max = gl.getParameter(gl.MAX_TEXTURE_SIZE); var e = gl.getExtension('WEBGL_debug_renderer_info'); gpu = e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; var l = gl.getExtension('WEBGL_lose_context'); l && l.loseContext(); } } catch (e) { ok2 = false; }
+  var rec = /swiftshader|llvmpipe|basic render/i.test(gpu) ? 'low' : touch ? (Math.min(screen.width, screen.height) * devicePixelRatio > 1300 ? 'medium' : 'low') : /rtx|rx [6-9]\d{3}|radeon pro|apple m[1-9] (max|ultra|pro)/i.test(gpu) ? 'high' : /intel|uhd|iris|vega|mali|adreno/i.test(gpu) ? 'medium' : 'high';
+  if (S.crashed) rec = 'low';
+  var L = [
+    ['low', 'Quick', 'Opens fastest. Smaller picture, no sun shadows, thin grass. Phones and older laptops.', 'About 6 MB to start, music after'],
+    ['medium', 'Medium', 'Full places, soft shadows, fur and grass. Most laptops.', 'About 6 MB to start, music after'],
+    ['high', 'High', 'Sharper edges, thicker leaves and long fur. A gaming PC or a recent Mac.', 'About 6 MB to start, music after'],
+    ['ultra', '4K Ultra', 'Everything at full: 4K picture, the longest fur, the thickest orchard. A strong graphics card.', 'About 6 MB to start, music after; works the graphics card hardest'],
+    ['auto', 'Auto', 'Starts where this device is happy and steps up only when there is room.', 'Sizes as above']];
+  function go() {
+    var d = document.getElementById('pick'); if (!d) return setTimeout(go, 20);
+    var last = S.q || rec, skip = !!S.skip, h = '<h1>Amber Orchard<span>BETA 0.9</span></h1><p class="q">How should the orchard look on this device? You can change it later in Settings.' + (S.crashed ? ' The last start did not reach the game, so Quick is marked.' : '') + '</p><div class="row">';
+    L.forEach(function (o) { var no = !ok2 || (o[0] === 'ultra' && max < 8192); h += '<button data-q="' + o[0] + '" class="' + (no ? 'no' : '') + '"' + (no ? ' data-no="1"' : '') + '><img alt="" src="./ui/q_' + (o[0] === 'auto' ? rec : o[0]) + '.jpg">' + (o[0] === rec ? '<em>Recommended</em>' : '') + '<b>' + o[1] + '</b><small>' + (no ? (!ok2 ? 'This browser has no 3D graphics (WebGL 2).' : 'This device cannot hold 4K pictures.') : o[2] + ' ' + o[3] + '.') + '</small></button>'; });
+    h += '</div><div class="foot"><label class="' + (skip ? 'y' : '') + '" id="skip"><i></i>Don\'t ask again (Settings can bring this back)</label><span><kbd>&larr;</kbd><kbd>&rarr;</kbd>Move <kbd>Enter</kbd>Start</span></div>'; d.innerHTML = h;
+    var B = [].slice.call(d.querySelectorAll('button')), i = Math.max(0, B.findIndex(function (b) { return b.dataset.q === last; })), sk = d.querySelector('#skip'); if (!ok2) { d.querySelector('.q').textContent = 'This browser cannot show 3D graphics (WebGL 2 is missing or switched off). Try an up-to-date Chrome, Edge, Firefox or Safari.'; }
+    function on(n) { i = (n + B.length) % B.length; B.forEach(function (b, k) { b.classList.toggle('on', k === i); }); }
+    function pick(b) { if (b.dataset.no) return; S.q = b.dataset.q; S.skip = skip; S.crashed = 1; try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {} removeEventListener('keydown', key, true); clearInterval(pt); d.remove(); done({ q: S.q }); }
+    function key(e) { var k = e.key; if (k === 'ArrowRight' || k === 'ArrowDown') on(i + 1); else if (k === 'ArrowLeft' || k === 'ArrowUp') on(i - 1); else if (k === 'Enter' || k === ' ') pick(B[i]); else return; e.preventDefault(); e.stopPropagation(); }
+    B.forEach(function (b, k) { b.addEventListener('pointerenter', function () { on(k); }); b.addEventListener('click', function () { pick(b); }); });
+    sk.addEventListener('click', function () { skip = !skip; sk.classList.toggle('y', skip); });
+    addEventListener('keydown', key, true); on(i);
+    var prev = {}, woke = false, pt = setInterval(function () { var p = navigator.getGamepads ? [].slice.call(navigator.getGamepads()).filter(Boolean)[0] : null; if (!p) return; var b = p.buttons.map(function (x) { return x.pressed; }), ax = p.axes[0] || 0; if (!woke) { woke = true; prev = b; return; } /* the press that wakes a controller does not choose */ if (b[15] && !prev[15] || ax > .6 && !(prev.ax > .6)) on(i + 1); if (b[14] && !prev[14] || ax < -.6 && !(prev.ax < -.6)) on(i - 1); if (b[0] && !prev[0]) pick(B[i]); prev = b; prev.ax = ax; }, 50);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+</script></head>
+<body><div id="pick"></div><canvas id="c"></canvas><div id="hud"></div><div id="ui"></div><div id="turn"><h1>Turn your screen sideways</h1><p>Sable needs the elbow room.</p></div><script type="module" src="/src/main.js"></script><script src="../shared/stamp.js" data-updated="2026-12-27 00:00 ET"></script></body></html>
