@@ -1,5 +1,9 @@
 # JORJ1989F19: Plush Voltage Remastered and Amber Orchard Beta
 
+## December 30, 2026: one copy of each game
+
+PlaySomething! Beta was removed from this repo because it was a duplicate. Its newest build is in [JORJ1989F10](https://github.com/JORJ1989F/JORJ1989F10) (`games/play-something-beta/`), and the library opens it from there.
+
 **Plush Voltage Remastered**. A stuffed bear, a workshop floor full of live wires, and eight kinds of runaway toy. Every one of them now has real fur, and every wall really crackles.
 
 **Amber Orchard Beta**. Chew tunnels through living amber as a plush hawk moth, charge a seed and launch it at the machine heart inside, in five places rebuilt in real 3D.
